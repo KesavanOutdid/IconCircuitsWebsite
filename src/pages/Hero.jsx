@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import { Link } from 'react-router-dom';
@@ -11,6 +11,70 @@ import "../assets/css/Hero.css";
 import Slider from "react-slick";
 
 const Hero = () => {
+    const [selectedService, setSelectedService] = useState(null);
+
+    const serviceDetails = {
+        design: {
+            title: "PCB Design",
+            icon: "fa fa-microchip",
+            brief: "Icon Circuits provides expert PCB design, layout, and assembly services in Bangalore. We create complex, high-performance boards that are reliable, optimized, and ready for production.",
+            details: [
+                {
+                    heading: "Design Tools & Standards",
+                    content: "Expert use of Cadence Allegro, Altium Designer, and Mentor Xpedition. Compliance with IPC Class 2/Class 3 and EMC/EMI standards."
+                },
+                {
+                    heading: "Layer Capability",
+                    content: "From 2 to multi-layers, including mixed-signal, high-speed digital, and RF boards. Advanced stack-up design for optimal signal routing, impedance control, and noise minimization. Rigid, rigid-flex, and HDI (high-density interconnect) PCB layouts."
+                }
+            ]
+        },
+        fabrication: {
+            title: "PCB Fabrication",
+            icon: "fa fa-robot",
+            brief: "Ensures accuracy, durability, and consistency across every board. Supports single-layer to complex multi-layer PCBs.",
+            details: [
+                {
+                    heading: "Material & Process",
+                    content: "Uses high-quality materials for reliable performance. Employs advanced manufacturing processes for precision output."
+                },
+                {
+                    heading: "Quality Assurance",
+                    content: "Implements strict quality checks at every stage. Designed to meet demanding performance and reliability requirements."
+                }
+            ]
+        },
+        assembly: {
+            title: "PCB Assembly",
+            icon: "fa fa-tools",
+            brief: "Handles SMT, THT, and mixed-technology assemblies. Supports prototype, small-batch, and mass-production builds.",
+            details: [
+                {
+                    heading: "Precision Placement",
+                    content: "Uses high-precision placement machines for accurate component mounting."
+                },
+                {
+                    heading: "Soldering & Compliance",
+                    content: "Ensures lead-free, RoHS-compliant soldering processes. Guarantees reliable, consistent, and production-ready assembled boards."
+                }
+            ]
+        },
+        procurement: {
+            title: "Component Procurement",
+            icon: "fa fa-cogs",
+            brief: "We handle complete component sourcing with BOM validation, lifecycle checks, alternate part suggestions, supply chain analysis, and vendor-certified procurement.",
+            details: [
+                {
+                    heading: "Sourcing Services",
+                    content: "BOM validation, lifecycle checks, alternate part suggestions, and supply chain analysis."
+                },
+                {
+                    heading: "Quality Assurance",
+                    content: "All components are sourced only from authorized distributors, ensuring authenticity, full traceability, and stable long-term availability—reducing your risk of delays."
+                }
+            ]
+        }
+    };
 
     const slides = [
         {
@@ -270,9 +334,12 @@ const Hero = () => {
                                                 <div className="service-icon btn-square">
                                                     <i className="fa fa-microchip fa-2x"></i>
                                                 </div>
-                                                <h5 className="mb-3">Design</h5>
-                                                <p>High-precision PCB fabrication from 2 to 16 layers, ensuring performance and reliability.</p>
-                                                <Link className="btn px-3 mt-auto mx-auto" to="">Read More</Link>
+                                                <h5 className="mb-3">PCB Design</h5>
+                                                <p>Icon Circuits provides expert PCB
+                                                    design, layout, and assembly services
+                                                    in Bangalore. We create complex, highperformance boards that are reliable,
+                                                    optimized, and ready for production.</p>
+                                                <Link className="btn px-3 mt-auto mx-auto" to="" onClick={() => setSelectedService('design')}>Read More</Link>
                                             </div>
                                         </div>
 
@@ -281,9 +348,21 @@ const Hero = () => {
                                                 <div className="service-icon btn-square">
                                                     <i className="fa fa-tools fa-2x"></i>
                                                 </div>
-                                                <h5 className="mb-3">Assembly</h5>
-                                                <p>Automated SMT and Through-Hole PCB assembly with quality inspection and BGA support.</p>
-                                                <Link className="btn px-3 mt-auto mx-auto" to="">Read More</Link>
+                                                <h5 className="mb-3">PCB Assembly</h5>
+                                                <p>Handles SMT, THT, and mixedtechnology assemblies.
+                                                    Supports prototype, small-batch,
+                                                    and mass-production builds.
+                                                    Uses high-precision placement
+                                                    machines for accurate component
+                                                    mounting.
+                                                </p>
+                                                {/* <p>
+                                                    Ensures lead-free, RoHS-compliant
+                                                    soldering processes.
+                                                    Guarantees reliable, consistent,
+                                                    and production-ready assembled
+                                                    boards.</p> */}
+                                                <Link className="btn px-3 mt-auto mx-auto" to="" onClick={() => setSelectedService('assembly')}>Read More</Link>
                                             </div>
                                         </div>
                                     </div>
@@ -296,9 +375,26 @@ const Hero = () => {
                                                 <div className="service-icon btn-square">
                                                     <i className="fa fa-robot fa-2x"></i>
                                                 </div>
-                                                <h5 className="mb-3">Fabrication</h5>
-                                                <p>High-precision PCB fabrication from 2 to 16 layers, ensuring performance and reliability.</p>
-                                                <Link className="btn px-3 mt-auto mx-auto" to="">Read More</Link>
+                                                <h5 className="mb-3">PCB Fabrication</h5>
+                                                <p>Ensures accuracy, durability, and
+                                                    consistency across every board.
+                                                    Supports single-layer to complex
+                                                    multi-layer PCBs.
+                                                </p>
+                                                {/* <p>
+                                                    Uses high-quality materials for
+                                                    reliable performance.
+                                                    Employs advanced
+                                                    manufacturing processes for
+                                                    precision output.
+                                                </p> */}
+                                                {/* <p>
+                                                    Implements strict quality checks
+                                                    at every stage.
+                                                    Designed to meet demanding
+                                                    performance and reliability
+                                                    requirements</p> */}
+                                                <Link className="btn px-3 mt-auto mx-auto" to="" onClick={() => setSelectedService('fabrication')}>Read More</Link>
                                             </div>
                                         </div>
 
@@ -307,9 +403,19 @@ const Hero = () => {
                                                 <div className="service-icon btn-square">
                                                     <i className="fa fa-cogs fa-2x"></i>
                                                 </div>
-                                                <h5 className="mb-3">Mechanical Design & Product Engineering</h5>
-                                                <p>Transforming concepts into manufacturable products through 3D design, simulation, and rapid prototyping.</p>
-                                                <Link className="btn px-3 mt-auto mx-auto" to="">Read More</Link>
+                                                <h5 className="mb-3">Component Procurement</h5>
+                                                <p>We handle complete component
+                                                    sourcing with BOM validation,
+                                                    lifecycle checks, alternate part
+                                                    suggestions, supply chain
+                                                    analysis, and vendor-certified
+                                                    procurement.</p>
+                                                {/* <p>All components are sourced only
+                                                    from authorized distributors,
+                                                    ensuring authenticity, full
+                                                    traceability, and stable longterm availability—reducing your
+                                                    risk of delays.</p> */}
+                                                <Link className="btn px-3 mt-auto mx-auto" to="" onClick={() => setSelectedService('procurement')}>Read More</Link>
                                             </div>
                                         </div>
                                     </div>
@@ -724,6 +830,47 @@ const Hero = () => {
                 </div>
             </div>
             {/* FAQs Start */}
+
+            {selectedService && (
+                <div className="modal fade show" style={{ display: 'block', backgroundColor: 'rgba(0, 0, 0, 0.5)' }} tabIndex="-1" role="dialog">
+                    <div className="modal-dialog modal-lg" role="document">
+                        <div className="modal-content">
+                            <div className="modal-header" style={{ borderBottom: '2px solid #0d6efd' }}>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                                    <i className={`${serviceDetails[selectedService].icon} fa-2x`} style={{ color: '#0d6efd' }}></i>
+                                    <h5 className="modal-title" style={{ margin: 0 }}>
+                                        {serviceDetails[selectedService].title}
+                                    </h5>
+                                </div>
+                                <button type="button" className="btn-close" onClick={() => setSelectedService(null)}></button>
+                            </div>
+                            <div className="modal-body">
+                                <p style={{ fontSize: '1rem', marginBottom: '20px', color: '#333' }}>
+                                    {serviceDetails[selectedService].brief}
+                                </p>
+                                {serviceDetails[selectedService].details.map((detail, index) => (
+                                    <div key={index} style={{ marginBottom: '20px' }}>
+                                        <h6 style={{ color: '#0d6efd', fontWeight: '600', marginBottom: '8px' }}>
+                                            {detail.heading}
+                                        </h6>
+                                        <p style={{ color: '#666', lineHeight: '1.6', margin: 0 }}>
+                                            {detail.content}
+                                        </p>
+                                    </div>
+                                ))}
+                            </div>
+                            <div className="modal-footer" style={{ borderTop: '1px solid #ddd' }}>
+                                <button type="button" className="btn btn-secondary" onClick={() => setSelectedService(null)}>
+                                    Close
+                                </button>
+                                <Link to="/contact" className="btn btn-primary" onClick={() => setSelectedService(null)}>
+                                    Contact Us
+                                </Link>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            )}
 
             <Footer />
         </div>
